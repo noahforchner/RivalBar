@@ -49,7 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func updateStatusItem() {
         let level = model.showBattery ? model.mouse?.battery : nil
-        statusItem.button?.title = level.map { " \($0) %" } ?? ""
+        statusItem.button?.title = level.map { tr(" \($0) %", " \($0)%") } ?? ""
     }
 
     @objc private func togglePanel() {
@@ -72,7 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if setupWindow == nil {
             let view = SetupView(model: model, close: { [weak self] in self?.setupWindow?.close() })
             let window = NSWindow(contentViewController: NSHostingController(rootView: view))
-            window.title = "RivalBar einrichten"
+            window.title = tr("RivalBar einrichten", "Set up RivalBar")
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.delegate = self
@@ -99,13 +99,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         popover.performClose(nil)
         let table = model.mouse?.cpi
         let alert = NSAlert()
-        alert.messageText = "DPI-Stufen"
-        alert.informativeText = "1 bis 5 Werte mit Komma getrennt, je 100 bis 18000 in Hunderterschritten. Die Taste hinter dem Mausrad schaltet sie durch."
+        alert.messageText = tr("DPI-Stufen", "DPI levels")
+        alert.informativeText = tr("1 bis 5 Werte mit Komma getrennt, je 100 bis 18000 in Hunderterschritten. Die Taste hinter dem Mausrad schaltet sie durch.",
+                                   "1 to 5 values separated by commas, each from 100 to 18000 in steps of 100. The button behind the scroll wheel cycles through them.")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         field.stringValue = (table?.presets ?? [800, 1600]).map(String.init).joined(separator: ", ")
         alert.accessoryView = field
-        alert.addButton(withTitle: "Übernehmen")
-        alert.addButton(withTitle: "Abbrechen")
+        alert.addButton(withTitle: tr("Übernehmen", "Apply"))
+        alert.addButton(withTitle: tr("Abbrechen", "Cancel"))
         alert.window.initialFirstResponder = field
         NSApp.activate(ignoringOtherApps: true)
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -115,7 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let presets = Array(Set(values)).sorted()
         guard values.count == parts.count, (1...CPITable.maxPresets).contains(presets.count),
               presets.allSatisfy(CPITable.isValid) else {
-            showAlert("Ungültige Werte", "Beispiel: 400, 800, 1600")
+            showAlert(tr("Ungültige Werte", "Invalid values"), tr("Beispiel: 400, 800, 1600", "Example: 400, 800, 1600"))
             return
         }
         let current = table.map { $0.presets[$0.active - 1] }
@@ -140,7 +141,9 @@ enum Main {
     static func main() {
         if CommandLine.arguments.contains("--selftest") {
             let failed = SelfTest.failures()
-            print(failed.isEmpty ? "Selbsttest: OK" : "Selbsttest fehlgeschlagen: \(failed.joined(separator: ", "))")
+            let names = failed.joined(separator: ", ")
+            print(failed.isEmpty ? tr("Selbsttest: OK", "Self-test: OK")
+                : tr("Selbsttest fehlgeschlagen: \(names)", "Self-test failed: \(names)"))
             exit(failed.isEmpty ? 0 : 1)
         }
         if CommandLine.arguments.contains("--status") {

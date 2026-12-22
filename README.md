@@ -2,11 +2,12 @@
 
 Kleine Menüleisten-App für macOS, mit der du die **SteelSeries Rival 3 Wireless** (erste Generation) ohne
 SteelSeries GG einstellst: Licht ausschalten oder Farbe ändern, Akkustand sehen, DPI und Polling-Rate wählen,
-Ruhezustand und Energiesparmodus festlegen.
+Ruhezustand und Energiesparmodus festlegen. Die Oberfläche folgt der Systemsprache (Deutsch, sonst Englisch).
 
 **English:** RivalBar is a small macOS menu bar app for the **SteelSeries Rival 3 Wireless** (first
 generation). Turn off the mouse light (RGB) or change its color, check the battery level, and set DPI, polling
-rate, sleep timer and power saving on a Mac, without SteelSeries GG. The interface is in German.
+rate, sleep timer and power saving on a Mac, without SteelSeries GG. The interface follows the
+system language (German, otherwise English).
 
 ![RivalBar am Mac: Licht der SteelSeries Rival 3 Wireless ausschalten, DPI, Polling-Rate und Akku](docs/rivalbar.png)
 

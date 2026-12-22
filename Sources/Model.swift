@@ -97,7 +97,8 @@ final class AppModel: ObservableObject {
                 try SMAppService.mainApp.register()
             }
         } catch {
-            onError("Autostart konnte nicht geändert werden", error.localizedDescription)
+            onError(tr("Autostart konnte nicht geändert werden", "Couldn’t change the login setting"),
+                    error.localizedDescription)
         }
         updateLogin()
     }
@@ -144,7 +145,7 @@ final class AppModel: ObservableObject {
             if mouse != nil { mouse = nil }
             let now = Connection(error)
             if connection != now { connection = now }
-            if userInitiated { onError("Das hat nicht geklappt", error.localizedDescription) }
+            if userInitiated { onError(tr("Das hat nicht geklappt", "That didn’t work"), error.localizedDescription) }
         }
     }
 }

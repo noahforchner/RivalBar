@@ -11,13 +11,17 @@ enum MouseError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noReceiver:
-            return "USB-Empfänger nicht gefunden. Die Maus muss im 2,4-GHz-Modus laufen, über Bluetooth lässt sie sich nicht einstellen."
+            return tr("USB-Empfänger nicht gefunden. Die Maus muss im 2,4-GHz-Modus laufen, über Bluetooth lässt sie sich nicht einstellen.",
+                      "USB receiver not found. The mouse must be in 2.4 GHz mode. It can’t be configured over Bluetooth.")
         case .gen2:
-            return "Das ist eine Rival 3 Wireless Gen 2. Diese App unterstützt nur die erste Generation."
-        case .asleep: return "Maus schläft oder ist aus. Kurz bewegen und noch mal versuchen."
-        case .noAnswer: return "Die Maus antwortet nicht."
+            return tr("Das ist eine Rival 3 Wireless Gen 2. Diese App unterstützt nur die erste Generation.",
+                      "This is a Rival 3 Wireless Gen 2. This app only supports the first generation.")
+        case .asleep: return tr("Maus schläft oder ist aus. Kurz bewegen und noch mal versuchen.",
+                                "The mouse is asleep or off. Move it briefly and try again.")
+        case .noAnswer: return tr("Die Maus antwortet nicht.", "The mouse is not responding.")
         case .io(let what, let code):
-            return "\(what) fehlgeschlagen (Code 0x\(String(UInt32(bitPattern: code), radix: 16)))."
+            let hex = String(UInt32(bitPattern: code), radix: 16)
+            return tr("\(what) fehlgeschlagen (Code 0x\(hex)).", "\(what) failed (code 0x\(hex)).")
         }
     }
 }
@@ -65,7 +69,7 @@ final class Mouse {
         let result = IOHIDDeviceOpen(device, IOOptionBits(kIOHIDOptionsTypeNone))
         guard result == kIOReturnSuccess else {
             buffer.deallocate()
-            throw MouseError.io("Öffnen des Empfängers", result)
+            throw MouseError.io(tr("Öffnen des Empfängers", "Opening the receiver"), result)
         }
         let context = Unmanaged.passUnretained(self).toOpaque()
         IOHIDDeviceRegisterInputReportCallback(device, buffer, Proto.reportLength, { ctx, _, _, _, _, report, length in
@@ -103,7 +107,7 @@ final class Mouse {
         if wait > 0 { usleep(useconds_t(wait * 1_000_000)) }
         let result = IOHIDDeviceSetReport(device, kIOHIDReportTypeOutput, 0, report, report.count)
         lastWrite = Date()
-        guard result == kIOReturnSuccess else { throw MouseError.io("Senden", result) }
+        guard result == kIOReturnSuccess else { throw MouseError.io(tr("Senden", "Sending"), result) }
     }
 
     func query(_ report: Bytes) throws -> Bytes {
