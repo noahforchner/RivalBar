@@ -1,9 +1,14 @@
-# RivalBar
+# RivalBar: SteelSeries Rival 3 Wireless am Mac einstellen
 
-Menüleisten-App für die SteelSeries Rival 3 Wireless (erste Generation) auf dem Mac, ab macOS 13.
-Zeigt den Akkustand und stellt Licht, DPI, Polling-Rate, Ruhezustand und Energiesparmodus ein.
+Kleine Menüleisten-App für macOS, mit der du die **SteelSeries Rival 3 Wireless** (erste Generation) ohne
+SteelSeries GG einstellst: Licht ausschalten oder Farbe ändern, Akkustand sehen, DPI und Polling-Rate wählen,
+Ruhezustand und Energiesparmodus festlegen.
 
-*A macOS menu bar app for the first-generation SteelSeries Rival 3 Wireless. German interface only.*
+**English:** RivalBar is a small macOS menu bar app for the **SteelSeries Rival 3 Wireless** (first
+generation). Turn off the mouse light (RGB) or change its color, check the battery level, and set DPI, polling
+rate, sleep timer and power saving on a Mac, without SteelSeries GG. The interface is in German.
+
+![RivalBar am Mac: Licht der SteelSeries Rival 3 Wireless ausschalten, DPI, Polling-Rate und Akku](docs/rivalbar.png)
 
 ## Installieren
 
@@ -12,11 +17,17 @@ Zeigt den Akkustand und stellt Licht, DPI, Polling-Rate, Ruhezustand und Energie
 3. Beim ersten Start blockiert macOS die App, weil sie nicht von Apple beglaubigt ist. Klicke dann in
    Systemeinstellungen → Datenschutz & Sicherheit auf „Dennoch öffnen“.
 
+**Install:** download the `.dmg` from [Releases](../../releases/latest), drag RivalBar to Applications and open
+it. macOS blocks the first launch because the app is not notarized: go to System Settings → Privacy & Security
+and click “Open Anyway”.
+
 ## Gut zu wissen
 
-- Die Maus braucht den 2,4-GHz-Modus mit USB-Empfänger. Über Bluetooth nimmt sie keine Einstellungen an.
-- Die Gen 2 wird nicht unterstützt.
+- Nötig sind macOS 13 oder neuer und der 2,4-GHz-Modus mit USB-Empfänger. Über Bluetooth nimmt die Maus keine
+  Einstellungen an.
+- Die Rival 3 Wireless Gen 2 und die kabelgebundene Rival 3 werden nicht unterstützt.
 - Den Akkustand schätzt die Maus selbst. Bei 1000 Hz meldet sie weniger als bei 500 Hz.
+- RivalBar sendet keine Daten ins Internet.
 
 ## Selbst bauen
 
